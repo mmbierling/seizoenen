@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Seizoenen</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f8ff;
+    }
+    .seizoen-container {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 50px;
+    }
+    .seizoen {
+      width: 20%;
+    }
+    .seizoen button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .seizoen img {
+      width: 100%;
+      display: none;
+      border-radius: 8px;
+    }
+    form {
+      margin-top: 60px;
+    }
+    .accordion {
+  width: 80%;
+  margin: 40px auto;
+  text-align: left;
+}
+
+.accordion .kop {
+  padding: 15px;
+  background-color: darkgreen;
+  cursor: pointer;
+  margin: 0;
+  border-radius: 5px;
+}
+
+.accordion .inhoud {
+  padding: 15px;
+  display: none;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.lente {
+  background-color: #ffc0cb; 
+}
+.zomer {
+  background-color: #fffacd; 
+}
+.herfst {
+  background-color: #ffcc99; 
+}
+.winter {
+  background-color: #add8e6; 
+}
+  </style>
+</head>
+<body>
+
+<h1>Klik op een seizoen</h1>
+
+<div class="seizoen-container">
+  <div class="seizoen">
+    <button id="btnLente">LENTE</button>
+    <img id="Lente" src="Lente.jpg" alt="Lente">
+  </div>
+  <div class="seizoen">
+    <button id="btnZomer">ZOMER</button>
+    <img id="Zomer" src="Zomer.jpg" alt="Zomer">
+  </div>
+  <div class="seizoen">
+    <button id="btnHerfst">HERFST</button>
+    <img id="Herfst" src="Herfst.jpg" alt="Herfst">
+  </div>
+  <div class="seizoen">
+    <button id="btnWinter">WINTER</button>
+    <img id="Winter" src="Winter.jpg" alt="Winter">
+  </div>
+</div>
+
+<div class="accordion">
+  <h2 class="kop" data-seizoen="lente">Lente</h2>
+  <div class="inhoud lente">In de lente ontwaakt de natuur uit haar winterslaap: bloemen bloeien, bomen krijgen weer blaadjes en de dagen worden langer en warmer. Alles voelt fris en nieuw.<br>
+Mensen vinden de lente leuk omdat het een tijd van vernieuwing is en ze eindelijk weer meer buiten kunnen zijn. De zon maakt iedereen vrolijker en actiever.<br>
+Activiteiten:<br>
+* Wandelen of fietsen tussen bloeiende tulpenvelden<br>
+* Een picknick in het park<br>
+* De lenteopruiming doen en het huis opfrissen<br>
+* Een bezoek aan een boerderij met pasgeboren lammetjes</div>
+
+  <h2 class="kop" data-seizoen="zomer">Zomer</h2>
+  <div class="inhoud zomer">In de zomer schijnt de zon volop, de temperaturen stijgen en mensen genieten van lange, zwoele avonden. Het is de tijd van vakantie en ontspanning.<br>
+Mensen houden van de zomer omdat ze buiten kunnen leven, reizen en genieten van water, zon en gezelligheid. Het voelt als een periode zonder zorgen.<br>
+Activiteiten:<br>
+Zwemmen in het meer of de zee<br>
+Barbecueën met vrienden<br>
+Festivals of buitenconcerten bezoeken<br>
+Kamperen of op zomervakantie gaan</div>
+
+  <h2 class="kop" data-seizoen="herfst">Herfst</h2>
+  <div class="inhoud herfst">De herfst brengt warme kleuren, vallende bladeren en een frisse wind. Het is de overgang van zomer naar winter, met kortere dagen en gezellige sferen.<br>
+Mensen vinden de herfst leuk vanwege de knusse sfeer, warme dranken en wandelingen door bossen vol rood, geel en oranje. Het voelt intiem en rustig.<br>
+Activiteiten:<br>
+Boswandeling maken en kastanjes of paddenstoelen zoeken<br>
+Pompoensoep maken<br>
+Een dagje binnen met een boek en een dekentje<br>
+Naar een herfstmarkt gaan</div>
+
+  <h2 class="kop" data-seizoen="winter">Winter</h2>
+  <div class="inhoud winter">In de winter is het koud, donker en vaak wit van de sneeuw of rijp. Mensen zoeken de warmte op binnen of beleven plezier op het ijs.<br>
+De winter is geliefd om de gezelligheid van feestdagen, lichtjes en samenzijn met familie. Het nodigt uit tot rust en warmte.<br>
+Activiteiten:<br>
+Schaatsen,skiën of sneeuwballengevecht houden<br>
+Kerstmarkten bezoeken<br>
+Warme chocolademelk drinken bij de open haard<br>
+Sneeuwpop maken of winterwandeling doen</div>
+</div>
+
+<form>
+  <p>Wat is uw naam?<br>
+  <input type="text" id="naam"></p>
+  
+  <p>Wat is uw favoriete seizoen?<br>
+  <input type="text" id="seizoen"></p>
+  
+  <p>Noem in 1 woord wat u in uw favoriete seizoen kunt doen:<br>
+  <input type="text" id="activiteit"></p>
+  
+  <input id="knop" name="knop" type="button" value="Klik op deze knop">
+</form>
+
+<script>
+$(document).ready(function() {
+  $("#btnLente").click(function() {
+    $(this).hide();
+    $("#Lente").fadeIn();
+  });
+  $("#btnZomer").click(function() {
+    $(this).hide();
+    $("#Zomer").fadeIn();
+  });
+  $("#btnHerfst").click(function() {
+    $(this).hide();
+    $("#Herfst").fadeIn();
+  });
+  $("#btnWinter").click(function() {
+    $(this).hide();
+    $("#Winter").fadeIn();
+  });
+
+$(".kop").click(function() {
+  $(".inhoud").slideUp();
+
+  $(this).next(".inhoud").stop(true, true).slideDown();
+});
+
+  $("#knop").click(function() {
+    var naam = $("#naam").val();
+    var seizoen = $("#seizoen").val();
+    var activiteit = $("#activiteit").val();
+    window.alert("Ik ben " + naam + " en mijn favoriete seizoen is " + seizoen + ", want dan kun je " + activiteit);
+  });
+});
+</script>
+
+<noscript>
+Om deze website optimaal te gebruiken is het noodzakelijk om JavaScript te activeren.
+</noscript>
+
+</body>
+</html>
